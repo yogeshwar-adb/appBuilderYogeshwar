@@ -5,6 +5,8 @@
 /* Product list page (PLP) */
 
 import React, { useEffect, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { logout } from '../authApi'
 import { getProducts } from '../productApi'
 import { ProductCard } from './ProductCard'
 import './products.css'
@@ -20,6 +22,8 @@ const DEFAULT_FILTERS = { q: '', sort: 'newest' }
 
 
 export const ProductList = () => {
+  const navigate = useNavigate()
+  const location = useLocation()
   const [draft, setDraft] = useState(DEFAULT_FILTERS) // what the user is typing
   const [filters, setFilters] = useState(DEFAULT_FILTERS) // what was applied
   const [page, setPage] = useState(1)
@@ -33,7 +37,16 @@ export const ProductList = () => {
     setError('')
     getProducts({ ...filters, page, pageSize: PAGE_SIZE })
       .then(result => { if (!cancelled) setData(result) })
-      .catch(err => { if (!cancelled) setError(err.message) })
+      .catch(err => {
+        if (cancelled) return
+        if (err.status === 401) {
+          // not logged in, or the token expired
+          logout()
+          navigate('/login', { replace: true, state: { from: location.pathname } })
+        } else {
+          setError(err.message)
+        }
+      })
       .finally(() => { if (!cancelled) setLoading(false) })
     return () => { cancelled = true }
   }, [filters, page])
@@ -46,6 +59,11 @@ export const ProductList = () => {
     setFilters(draft)
   }
 
+  function onLogout () {
+    logout()
+    navigate('/login', { replace: true })
+  }
+
   function onReset () {
     setDraft(DEFAULT_FILTERS)
     setPage(1)
@@ -54,7 +72,10 @@ export const ProductList = () => {
 
   return (
     <div className='products-page'>
-      <h1 className='products-title'>Water bottles</h1>
+      <div className='products-header'>
+        <h1 className='products-title'>Water bottles</h1>
+        <button type='button' className='products-logout' onClick={onLogout}>Log out</button>
+      </div>
 
       <form className='products-filters' onSubmit={onApply}>
         <input name='q' placeholder='Search bottles…' value={draft.q} onChange={onChange} aria-label='Search' />

@@ -5,7 +5,8 @@
 /* Product details page (PDP) */
 
 import React, { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { logout } from '../authApi'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { getProductDetails, formatPrice } from '../productApi'
 import { ProductCard } from './ProductCard'
 import './products.css'
@@ -14,6 +15,8 @@ const yesNo = value => (value ? 'Yes' : 'No')
 
 export const ProductDetails = () => {
   const { sku } = useParams()
+  const navigate = useNavigate()
+  const location = useLocation()
   const [data, setData] = useState(null)
   const [activeImage, setActiveImage] = useState(0)
   const [loading, setLoading] = useState(true)
@@ -27,7 +30,16 @@ export const ProductDetails = () => {
     setActiveImage(0)
     getProductDetails(sku)
       .then(result => { if (!cancelled) setData(result) })
-      .catch(err => { if (!cancelled) setError(err.message) })
+      .catch(err => {
+        if (cancelled) return
+        if (err.status === 401) {
+          // not logged in, or the token expired
+          logout()
+          navigate('/login', { replace: true, state: { from: location.pathname } })
+        } else {
+          setError(err.message)
+        }
+      })
       .finally(() => { if (!cancelled) setLoading(false) })
     return () => { cancelled = true }
   }, [sku])

@@ -2,7 +2,7 @@
 * <license header>
 */
 
-import { callAction } from './authApi'
+import { callAction, authHeaders } from './authApi'
 
 /** Product list page data. `query` may hold page, pageSize, q, material, minPrice, maxPrice, sort. */
 export function getProducts (query = {}) {
@@ -10,11 +10,11 @@ export function getProducts (query = {}) {
   Object.keys(query).forEach(key => {
     if (query[key] !== '' && query[key] !== undefined) params[key] = query[key]
   })
-  return callAction('get-products', params)
+  return callAction('get-products', params, authHeaders())
 }
 
 /** Product details page data: { product, related } */
-export const getProductDetails = sku => callAction('get-product-details', { sku })
+export const getProductDetails = sku => callAction('get-product-details', { sku }, authHeaders())
 
 export function formatPrice (price, currency) {
   try {

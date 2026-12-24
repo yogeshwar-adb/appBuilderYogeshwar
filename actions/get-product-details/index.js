@@ -3,7 +3,7 @@
 */
 
 /**
- * Get product details: data for the product details page (PDP). Public.
+ * Get product details: data for the product details page (PDP). Requires a logged-in user (Bearer token).
  *
  * Params: sku (required)
  * Response: { product, related: [up to 4 other products of the same category] }
@@ -11,7 +11,7 @@
 
 const { Core } = require('@adobe/aio-sdk')
 const { errorResponse, stringParameters, checkMissingRequestInputs } = require('../utils')
-const { getDbClient, findOneOrNull, publicProduct } = require('../auth')
+const { requireAuth, getDbClient, findOneOrNull, publicProduct } = require('../auth')
 const { collectionName } = require('../../schemas/products.schema')
 
 const RELATED_LIMIT = 4
@@ -22,6 +22,11 @@ async function main (params) {
 
   try {
     logger.debug(stringParameters(params))
+
+    const auth = requireAuth(params)
+    if (!auth.payload) {
+      return errorResponse(auth.status, auth.message, logger)
+    }
 
     const errorMessage = checkMissingRequestInputs(params, ['sku'])
     if (errorMessage) {

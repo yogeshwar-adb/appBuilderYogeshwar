@@ -3,15 +3,19 @@
 */
 
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { login, logout, validateToken, getToken, getStoredUser } from '../authApi'
 import './auth.css'
 
 export const Login = () => {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const from = location.state && location.state.from // the page that needed a login
+
   const [form, setForm] = useState({ email: '', password: '' })
   const [user, setUser] = useState(getToken() ? getStoredUser() : null)
   const [error, setError] = useState('')
-  const [info, setInfo] = useState('')
+  const [info, setInfo] = useState(from ? 'Please log in to continue.' : '')
   const [loading, setLoading] = useState(false)
 
   const onChange = e => setForm({ ...form, [e.target.name]: e.target.value })
@@ -28,6 +32,7 @@ export const Login = () => {
       const result = await login(form.email.trim(), form.password)
       setUser(result.user)
       setForm({ email: '', password: '' })
+      if (from) navigate(from, { replace: true })
     } catch (err) {
       setError(err.message)
     } finally {
@@ -90,6 +95,7 @@ export const Login = () => {
         <p className='auth-subtitle'>Welcome back.</p>
 
         {error && <div className='auth-alert auth-alert-error' role='alert'>{error}</div>}
+        {info && !error && <div className='auth-alert auth-alert-info' role='status'>{info}</div>}
 
         <div className='auth-field'>
           <label htmlFor='email'>Email</label>

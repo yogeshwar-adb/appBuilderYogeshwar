@@ -126,6 +126,12 @@
   border: 1px solid #a9dcb4;
 }
 
+.auth-alert-info {
+  color: #0d4fa8;
+  background: #eaf2fd;
+  border: 1px solid #b3d1f7;
+}
+
 .auth-footer {
   margin: 16px 0 0;
   font-size: 14px;

@@ -118,6 +118,19 @@ function requireRole (params, role) {
   return { payload: result.payload }
 }
 
+/**
+ * Requires a valid Bearer token (any role).
+ * @returns {{ payload: object } | { status: number, message: string }}
+ */
+function requireAuth (params) {
+  const token = getBearerToken(params)
+  if (!token) return { status: 401, message: 'please log in to continue' }
+
+  const result = verifyToken(token, getJwtSecret(params))
+  if (!result.valid) return { status: 401, message: result.reason }
+  return { payload: result.payload }
+}
+
 /** Converts a product document to its API shape (string id instead of _id). */
 function publicProduct (product) {
   const { _id, ...rest } = product
@@ -140,6 +153,7 @@ module.exports = {
   findOneOrNull,
   getJwtSecret,
   requireRole,
+  requireAuth,
   publicProduct,
   publicUser
 }

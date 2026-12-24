@@ -37,7 +37,9 @@ export async function callAction (name, params = {}, headers = {}) {
   }
 
   if (!response.ok) {
-    throw new Error((body && body.error) || `Request failed (${response.status})`)
+    const error = new Error((body && body.error) || `Request failed (${response.status})`)
+    error.status = response.status
+    throw error
   }
   return body
 }
@@ -60,6 +62,12 @@ export function logout () {
 }
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY)
+
+/** Authorization header for actions that need a logged-in user. */
+export function authHeaders () {
+  const token = getToken()
+  return token ? { Authorization: `Bearer ${token}` } : {}
+}
 
 export function getStoredUser () {
   try {

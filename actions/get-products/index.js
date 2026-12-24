@@ -3,7 +3,7 @@
 */
 
 /**
- * Get products: data for the product list page (PLP). Public.
+ * Get products: data for the product list page (PLP). Requires a logged-in user (Bearer token).
  *
  * Optional params:
  *   page (1), pageSize (12, max 48)
@@ -18,7 +18,7 @@
 
 const { Core } = require('@adobe/aio-sdk')
 const { errorResponse, stringParameters } = require('../utils')
-const { getDbClient, publicProduct } = require('../auth')
+const { requireAuth, getDbClient, publicProduct } = require('../auth')
 const { productSchema, collectionName } = require('../../schemas/products.schema')
 
 const DEFAULT_PAGE_SIZE = 12
@@ -46,6 +46,11 @@ async function main (params) {
 
   try {
     logger.debug(stringParameters(params))
+
+    const auth = requireAuth(params)
+    if (!auth.payload) {
+      return errorResponse(auth.status, auth.message, logger)
+    }
 
     const page = toPositiveInt(params.page, 1)
     const pageSize = Math.min(toPositiveInt(params.pageSize, DEFAULT_PAGE_SIZE), MAX_PAGE_SIZE)

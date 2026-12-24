@@ -5,15 +5,15 @@
 import React from 'react'
 import { Provider, defaultTheme, Grid, View } from '@adobe/react-spectrum'
 import ErrorBoundary from 'react-error-boundary'
-import { HashRouter as Router, Routes, Route } from 'react-router-dom'
+import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import SideBar from './SideBar'
 import ActionsForm from './ActionsForm'
-import { Home } from './Home'
 import { About } from './About'
 import { Signup } from './Signup'
 import { Login } from './Login'
 import { ProductList } from './ProductList'
 import { ProductDetails } from './ProductDetails'
+import { ProtectedRoute } from './ProtectedRoute'
 
 function App (props) {
   console.log('runtime object:', props.runtime)
@@ -49,10 +49,10 @@ function App (props) {
             </View>
             <View gridArea='content' padding='size-200'>
               <Routes>
-                <Route path='/' element={<Home />} />
+                <Route path='/' element={<Navigate to='/products' replace />} />
                 <Route path='/actions' element={<ActionsForm runtime={props.runtime} ims={props.ims} />}/>
-                <Route path='/products' element={<ProductList />}/>
-                <Route path='/products/:sku' element={<ProductDetails />}/>
+                <Route path='/products' element={<ProtectedRoute><ProductList /></ProtectedRoute>}/>
+                <Route path='/products/:sku' element={<ProtectedRoute><ProductDetails /></ProtectedRoute>}/>
                 <Route path='/signup' element={<Signup />}/>
                 <Route path='/login' element={<Login />}/>
                 <Route path='/about' element={<About />}/>
