@@ -1,0 +1,151 @@
+/* Styles for the Signup and Login pages */
+
+.auth-page {
+  display: flex;
+  justify-content: center;
+  padding: 24px 12px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border: 1px solid #d5d5d5;
+  border-radius: 8px;
+  padding: 28px 28px 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  font-family: adobe-clean, 'Source Sans Pro', -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.auth-title {
+  margin: 0 0 4px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #2c2c2c;
+}
+
+.auth-subtitle {
+  margin: 0 0 20px;
+  color: #6e6e6e;
+}
+
+.auth-row {
+  display: flex;
+  gap: 12px;
+}
+
+.auth-row .auth-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.auth-field label {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c2c2c;
+}
+
+.auth-field input {
+  height: 38px;
+  padding: 0 10px;
+  font-size: 15px;
+  border: 1px solid #b3b3b3;
+  border-radius: 4px;
+  outline: none;
+}
+
+.auth-field input:focus {
+  border-color: #1473e6;
+  box-shadow: 0 0 0 2px rgba(20, 115, 230, 0.25);
+}
+
+.auth-field small,
+.auth-optional {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #6e6e6e;
+}
+
+.auth-button {
+  width: 100%;
+  height: 40px;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: #1473e6;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.auth-button:hover:not(:disabled) {
+  background: #0d66d0;
+}
+
+.auth-button:disabled {
+  background: #b3b3b3;
+  cursor: not-allowed;
+}
+
+.auth-button-secondary {
+  margin-top: 10px;
+  color: #1473e6;
+  background: transparent;
+  border: 2px solid #1473e6;
+}
+
+.auth-button-secondary:hover:not(:disabled) {
+  background: #eaf2fd;
+}
+
+.auth-alert {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  font-size: 14px;
+  border-radius: 4px;
+}
+
+.auth-alert-error {
+  color: #a00;
+  background: #fdecec;
+  border: 1px solid #f3b4b4;
+}
+
+.auth-alert-success {
+  color: #1d6b2f;
+  background: #e9f7ec;
+  border: 1px solid #a9dcb4;
+}
+
+.auth-footer {
+  margin: 16px 0 0;
+  font-size: 14px;
+  text-align: center;
+  color: #6e6e6e;
+}
+
+.auth-details {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 6px 12px;
+  margin: 0 0 20px;
+}
+
+.auth-details dt {
+  font-weight: 600;
+  color: #6e6e6e;
+}
+
+.auth-details dd {
+  margin: 0;
+  word-break: break-all;
+}

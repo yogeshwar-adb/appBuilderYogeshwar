@@ -1,0 +1,84 @@
+{
+  "products": [
+    {
+      "name": "HydroMax Insulated Water Bottle",
+      "sku": "WB-HM-750-BLK",
+      "category": "water-bottle",
+      "brand": "HydroMax",
+      "description": "Double-wall vacuum insulated bottle. Keeps drinks cold for 24h and hot for 12h.",
+      "price": 24.99,
+      "currency": "USD",
+      "stock": 150,
+      "attributes": {
+        "capacityMl": 750,
+        "material": "stainless-steel",
+        "color": "black",
+        "insulated": true,
+        "leakProof": true,
+        "bpaFree": true,
+        "lidType": "screw",
+        "weightGrams": 380
+      }
+    },
+    {
+      "name": "AquaLite Sport Bottle",
+      "sku": "WB-AL-600-BLU",
+      "category": "water-bottle",
+      "brand": "AquaLite",
+      "description": "Lightweight bottle with a flip cap, made for the gym and the trail.",
+      "price": 9.5,
+      "currency": "USD",
+      "stock": 8,
+      "attributes": {
+        "capacityMl": 600,
+        "material": "plastic",
+        "color": "blue",
+        "insulated": false,
+        "leakProof": true,
+        "bpaFree": true,
+        "lidType": "sport-cap",
+        "weightGrams": 120
+      }
+    },
+    {
+      "name": "PureGlass Everyday Bottle",
+      "sku": "WB-PG-500-CLR",
+      "category": "water-bottle",
+      "brand": "PureGlass",
+      "description": "Borosilicate glass with a silicone sleeve. No taste, no stains.",
+      "price": 18,
+      "currency": "USD",
+      "stock": 60,
+      "attributes": {
+        "capacityMl": 500,
+        "material": "glass",
+        "color": "clear",
+        "insulated": false,
+        "leakProof": true,
+        "bpaFree": true,
+        "lidType": "screw",
+        "weightGrams": 340
+      }
+    },
+    {
+      "name": "TrailBlazer Aluminium Bottle",
+      "sku": "WB-TB-1000-RED",
+      "category": "water-bottle",
+      "brand": "TrailBlazer",
+      "description": "One litre aluminium bottle with a straw lid.",
+      "price": 21.75,
+      "currency": "USD",
+      "stock": 0,
+      "attributes": {
+        "capacityMl": 1000,
+        "material": "aluminium",
+        "color": "red",
+        "insulated": false,
+        "leakProof": false,
+        "bpaFree": true,
+        "lidType": "straw",
+        "weightGrams": 210
+      }
+    }
+  ]
+}

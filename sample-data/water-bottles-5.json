@@ -1,0 +1,124 @@
+{
+  "products": [
+    {
+      "name": "HydroMax Insulated Steel Bottle 750ml",
+      "sku": "WB-HM-750-BLK",
+      "category": "water-bottle",
+      "brand": "HydroMax",
+      "description": "Double-wall vacuum insulated bottle. Keeps drinks cold for 24 hours and hot for 12 hours.",
+      "price": 24.99,
+      "currency": "USD",
+      "stock": 150,
+      "isActive": true,
+      "images": [
+        "https://main--eds-capstone--yogeshwar-adb.aem.live/water-bottle-images/wb1.avif"
+      ],
+      "attributes": {
+        "capacityMl": 750,
+        "material": "stainless-steel",
+        "color": "black",
+        "insulated": true,
+        "leakProof": true,
+        "bpaFree": true,
+        "lidType": "screw",
+        "weightGrams": 380
+      }
+    },
+    {
+      "name": "AquaLite Sport Bottle 600ml",
+      "sku": "WB-AL-600-BLU",
+      "category": "water-bottle",
+      "brand": "AquaLite",
+      "description": "Lightweight BPA-free bottle with a one-hand sport cap. Made for the gym and the trail.",
+      "price": 9.5,
+      "currency": "USD",
+      "stock": 320,
+      "isActive": true,
+      "images": [
+        "https://main--eds-capstone--yogeshwar-adb.aem.live/water-bottle-images/wb2.webp"
+      ],
+      "attributes": {
+        "capacityMl": 600,
+        "material": "plastic",
+        "color": "blue",
+        "insulated": false,
+        "leakProof": true,
+        "bpaFree": true,
+        "lidType": "sport-cap",
+        "weightGrams": 120
+      }
+    },
+    {
+      "name": "PureGlass Everyday Bottle 500ml",
+      "sku": "WB-PG-500-CLR",
+      "category": "water-bottle",
+      "brand": "PureGlass",
+      "description": "Borosilicate glass bottle with a protective silicone sleeve. No taste, no stains.",
+      "price": 18,
+      "currency": "USD",
+      "stock": 85,
+      "isActive": true,
+      "images": [
+        "https://main--eds-capstone--yogeshwar-adb.aem.live/water-bottle-images/wb3.webp"
+      ],
+      "attributes": {
+        "capacityMl": 500,
+        "material": "glass",
+        "color": "clear",
+        "insulated": false,
+        "leakProof": true,
+        "bpaFree": true,
+        "lidType": "screw",
+        "weightGrams": 340
+      }
+    },
+    {
+      "name": "TrailBlazer Aluminium Bottle 1L",
+      "sku": "WB-TB-1000-RED",
+      "category": "water-bottle",
+      "brand": "TrailBlazer",
+      "description": "One litre aluminium bottle with a straw lid and carry loop. Ideal for hiking and long days out.",
+      "price": 21.75,
+      "currency": "USD",
+      "stock": 60,
+      "isActive": true,
+      "images": [
+        "https://main--eds-capstone--yogeshwar-adb.aem.live/water-bottle-images/wb4.jpg"
+      ],
+      "attributes": {
+        "capacityMl": 1000,
+        "material": "aluminium",
+        "color": "red",
+        "insulated": false,
+        "leakProof": false,
+        "bpaFree": true,
+        "lidType": "straw",
+        "weightGrams": 210
+      }
+    },
+    {
+      "name": "FlexiSip Silicone Collapsible Bottle 450ml",
+      "sku": "WB-FS-450-GRN",
+      "category": "water-bottle",
+      "brand": "FlexiSip",
+      "description": "Food-grade silicone bottle that folds flat when empty. Easy to pack for travel.",
+      "price": 14.25,
+      "currency": "USD",
+      "stock": 200,
+      "isActive": true,
+      "images": [
+        "https://main--eds-capstone--yogeshwar-adb.aem.live/water-bottle-images/wb5.webp"
+      ],
+      "attributes": {
+        "capacityMl": 450,
+        "material": "silicone",
+        "color": "green",
+        "insulated": false,
+        "leakProof": true,
+        "bpaFree": true,
+        "lidType": "flip",
+        "weightGrams": 95
+      }
+    }
+  ]
+}
